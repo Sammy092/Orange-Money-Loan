@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f36c00">
+    <title>Demande de Prêt - Étape 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: #e8e8e8; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .phone-frame { width: 100%; max-width: 450px; background: #f4f4f4; min-height: 100vh; display: flex; flex-direction: column; position: relative; }
+        
+        /* Fixed Header */
+        .header { background: #f36c00; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+        .header-left { display: flex; align-items: center; gap: 15px; font-weight: 600; font-size: 16px; cursor: pointer; }
+        .header-logo { font-size: 22px; font-weight: 800; position: absolute; left: 50%; transform: translateX(-50%); }
+        .header-logo span { font-weight: 400; }
+        .menu-icon { font-size: 28px; cursor: pointer; margin-left: auto; }
+        
+        /* Scrollable Content */
+        .content { padding: 25px 15px; flex: 1; overflow-y: auto; }
+        .card { background: white; border-radius: 20px; padding: 25px 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        
+        .title { font-size: 24px; font-weight: 800; text-align: center; color: #000; margin-bottom: 5px; }
+        .step-text { text-align: center; color: #888; font-size: 15px; margin-bottom: 20px; font-weight: 500; }
+        
+        .progress-bar { display: flex; gap: 10px; margin-bottom: 30px; }
+        .progress-seg { height: 6px; border-radius: 3px; flex: 1; background: #e0e0e0; }
+        .progress-seg.active { background: #f36c00; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 14px; font-weight: 700; color: #000; margin-bottom: 8px; }
+        
+        /* Inputs with placeholders */
+        .form-control { width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #ccc; font-size: 15px; background: #fff; outline: none; color: #333; transition: border-color 0.2s; }
+        .form-control:focus { border-color: #f36c00; }
+        .form-control::placeholder { color: #aaa; font-weight: 400; }
+        
+        /* Custom Phone Input */
+        .phone-input-group { display: flex; gap: 10px; }
+        .phone-flag { width: 90px; padding: 12px; border-radius: 10px; border: 1px solid #ccc; background: #fff; text-align: center; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; color: #333; }
+        .phone-field { flex: 1; }
+        .hint { font-size: 12px; color: #888; margin-top: 6px; display: block; }
+
+        /* Buttons */
+        .btn-group { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
+        .btn-prev { background: #e0e0e0; color: #555; border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; width: 100%; cursor: pointer; }
+        .btn-next { background: #f36c00; color: white; border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; width: 100%; cursor: pointer; box-shadow: 0 4px 10px rgba(243,108,0,0.3); }
+        
+        .footer { text-align: center; font-size: 12px; color: #888; padding: 20px; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="header">
+            <div class="header-left" onclick="window.location.href='loan.html'">
+                <span>← Retour</span>
+            </div>
+            <div class="header-logo">Orange <span>Money</span></div>
+            <div class="menu-icon">☰</div>
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <h1 class="title" data-i18n="loan_req">Demande de Prêt</h1>
+                <p class="step-text"><span data-i18n="step">Étape</span> 2 <span data-i18n="of">sur</span> 3</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-seg active"></div>
+                    <div class="progress-seg active"></div>
+                    <div class="progress-seg"></div>
+                </div>
+
+                <form id="step2Form">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="first_name">Prénom</label>
+                        <input type="text" class="form-control" id="firstName" placeholder="Ex: Jean" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="last_name">Nom</label>
+                        <input type="text" class="form-control" id="lastName" placeholder="Ex: Dupont" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="email">Adresse Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="Ex: jean.dupont@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="phone">Numéro de Téléphone Orange Money</label>
+                        <div class="phone-input-group">
+                            <div class="phone-flag">🇨🇲 +237</div>
+                            <input type="tel" class="form-control phone-field" id="phone" placeholder="Ex: 691234567" pattern="[0-9]{9}" required>
+                        </div>
+                        <span class="hint" data-i18n="phone_hint">9 chiffres commençant par 6 (ex: 691234567)</span>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn-prev" onclick="window.location.href='loan.html'" data-i18n="prev_step">PRÉCÉDENT</button>
+                        <button type="submit" class="btn-next" data-i18n="next_step">ÉTAPE SUIVANTE</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="footer" data-i18n="copyright">© 2026 Orange Money Cameroun</div>
+    </div>
+
+    <script src="lang.js"></script>
+    <script>
+        document.getElementById('step2Form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value
+            };
+            localStorage.setItem('detailsData', JSON.stringify(data));
+            window.location.href = 'professional.html';
+        });
+    </script>
+</body>
+</html>

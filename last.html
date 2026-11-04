@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title data-i18n="final_title">Loan Under Review</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: #e8e8e8; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .phone-frame { width: 100%; max-width: 450px; background: #fff; min-height: 100vh; display: flex; flex-direction: column; position: relative; }
+        
+        .header { background: #f36c00; color: white; padding: 15px 20px; display: flex; justify-content: center; align-items: center; position: sticky; top: 0; z-index: 50; }
+        .header-logo { font-size: 22px; font-weight: 800; }
+        .header-logo span { font-weight: 400; }
+        
+        .content { padding: 25px 20px; flex: 1; display: flex; flex-direction: column; }
+        
+        /* Success Icon */
+        .success-icon { width: 80px; height: 80px; background: #fff3e6; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; }
+        .success-icon svg { width: 40px; height: 40px; fill: none; stroke: #f36c00; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+        
+        .title { font-size: 24px; font-weight: 800; color: #333; margin-bottom: 5px; text-align: center; }
+        .subtitle { font-size: 14px; color: #666; text-align: center; margin-bottom: 25px; }
+        
+        /* Summary Cards */
+        .info-card { background: #f9f9f9; border-radius: 16px; padding: 20px; margin-bottom: 20px; border: 1px solid #eee; }
+        .info-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 15px; }
+        .info-row:last-child { margin-bottom: 0; }
+        .info-label { color: #666; }
+        .info-value { font-weight: 700; color: #333; text-align: right; }
+        .info-value.orange { color: #f36c00; font-size: 18px; }
+        
+        /* Notification Box */
+        .notice-box { background: #e8f4fd; border-left: 4px solid #2196f3; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .notice-title { font-size: 15px; font-weight: 700; color: #0d47a1; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+        .notice-text { font-size: 13px; color: #333; line-height: 1.5; }
+        
+        /* Deposit Box */
+        .deposit-box { background: #fff8e1; border-left: 4px solid #ffb300; padding: 15px; border-radius: 8px; margin-bottom: 25px; }
+        .deposit-title { font-size: 15px; font-weight: 700; color: #e65100; margin-bottom: 5px; }
+        .deposit-text { font-size: 13px; color: #333; line-height: 1.5; }
+        
+        .btn-main { background: #f36c00; color: white; border: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 700; width: 100%; cursor: pointer; text-decoration: none; text-align: center; display: block; box-shadow: 0 4px 10px rgba(243,108,0,0.3); margin-bottom: 15px; }
+        
+        /* Support Button */
+        .support-btn { display: flex; justify-content: center; align-items: center; gap: 10px; background: #25D366; color: white; text-decoration: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 700; width: 100%; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); transition: background 0.2s; margin-bottom: 20px; }
+        .support-btn:hover { background: #128C7E; }
+        
+        .footer { text-align: center; font-size: 12px; color: #888; padding: 20px; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="header">
+            <div class="header-logo">Orange <span>Money</span></div>
+        </div>
+
+        <div class="content">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            
+            <h1 class="title" data-i18n="final_title">Application Approved!</h1>
+            <p class="subtitle" data-i18n="final_sub">Your identity has been successfully verified.</p>
+            
+            <!-- Loan Summary -->
+            <div class="info-card">
+                <div class="info-row">
+                    <span class="info-label" data-i18n="loan_amount">Loan Amount</span>
+                    <span class="info-value orange" id="displayAmount">— FCFA</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label" data-i18n="phone">Phone Number</span>
+                    <span class="info-value" id="displayPhone">+237 —</span>
+                </div>
+            </div>
+
+            <!-- 1 Hour Review Notice -->
+            <div class="notice-box">
+                <div class="notice-title">⏳ <span data-i18n="review_title">Under Review</span></div>
+                <div class="notice-text" data-i18n="review_text">Your application is currently being processed. You will receive a notification within 1 hour regarding the final disbursement.</div>
+            </div>
+
+            <!-- Deposit Instructions -->
+            <div class="deposit-box">
+                <div class="deposit-title" data-i18n="deposit_title">💡 Increase Eligibility</div>
+                <div class="deposit-text" data-i18n="deposit_text">To increase your eligibility and unlock your funds faster, please make a deposit of <b>10,000 FCFA</b> to <b>50,000 FCFA</b> into your Orange Money wallet.</div>
+            </div>
+
+            <a href="index.html" class="btn-main" data-i18n="back_home">Back to Home</a>
+            
+            <!-- Contact Support Button -->
+            <a href="https://wa.me/447547662383?text=Hello%20Support%2C%20I%20need%20help%20with%20my%20Orange%20Money%20loan%20application." target="_blank" class="support-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span data-i18n="contact_support">Contact Support</span>
+            </a>
+        </div>
+
+        <div class="footer" data-i18n="copyright">© 2026 Orange Money Cameroon</div>
+    </div>
+
+    <script src="lang.js"></script>
+    <script>
+        // Pull the exact data saved from page 1 (loan.html) and page 2 (details.html)
+        const loanData = JSON.parse(localStorage.getItem('loanData') || '{}');
+        const detailsData = JSON.parse(localStorage.getItem('detailsData') || '{}');
+
+        // Display the exact Loan Amount selected
+        if (loanData.loanAmount) {
+            document.getElementById('displayAmount').textContent = parseInt(loanData.loanAmount).toLocaleString('fr-FR') + ' FCFA';
+        } else {
+            document.getElementById('displayAmount').textContent = "Not selected";
+        }
+
+        // Display the Phone Number entered
+        if (detailsData.phone) {
+            document.getElementById('displayPhone').textContent = '+237 ' + detailsData.phone;
+        } else {
+            document.getElementById('displayPhone').textContent = "+237 Not provided";
+        }
+    </script>
+</body>
+</html>

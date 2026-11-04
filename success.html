@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Demande Soumise</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: #e8e8e8; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .phone-frame { width: 100%; max-width: 450px; background: #f4f4f4; min-height: 100vh; display: flex; flex-direction: column; position: relative; }
+        
+        .header { background: #f36c00; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+        .header-logo { font-size: 22px; font-weight: 800; margin: 0 auto; }
+        .header-logo span { font-weight: 400; }
+        .menu-icon { font-size: 28px; cursor: pointer; position: absolute; right: 20px; }
+        
+        .content { padding: 30px 20px; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .card { background: white; border-radius: 24px; padding: 40px 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); width: 100%; text-align: center; }
+        
+        .success-icon { width: 100px; height: 100px; background: #f36c00; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 30px; box-shadow: 0 4px 15px rgba(243, 108, 0, 0.3); }
+        .success-icon svg { width: 50px; height: 50px; fill: none; stroke: white; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+        
+        .title { font-size: 28px; font-weight: 800; color: #f36c00; margin-bottom: 20px; }
+        .desc { font-size: 16px; color: #555; line-height: 1.5; margin-bottom: 30px; }
+        
+        .redirect-box { background: #f4f4f4; border-radius: 12px; padding: 15px; font-size: 16px; color: #f36c00; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .spinner-small { width: 20px; height: 20px; border: 3px solid #ffd2b3; border-top: 3px solid #f36c00; border-radius: 50%; animation: spin 1s linear infinite; }
+        
+        .btn-login { background: white; color: #333; border: 1px solid #ddd; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 600; width: 100%; cursor: pointer; text-decoration: none; display: block; }
+        
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="header">
+            <div class="header-logo">Orange <span>Money</span></div>
+            <div class="menu-icon">☰</div>
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                
+                <h1 class="title" data-i18n="success">Demande Soumise</h1>
+                <p class="desc" data-i18n="success_msg">Votre demande de prêt a été soumise. Veuillez attendre l'approbation.</p>
+                <p class="desc" data-i18n="success_msg2">Vous recevrez un message de confirmation. Connectez-vous à Orange Money pour continuer.</p>
+                
+                <div class="redirect-box">
+                    <div class="spinner-small"></div>
+                    <span><span data-i18n="redirecting">Redirection dans</span> <span id="countdown">3</span>s...</span>
+                </div>
+                
+                <a href="login.html" class="btn-login" data-i18n="login_now">Se connecter maintenant</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="lang.js"></script>
+    <script>
+        let count = 3;
+        const interval = setInterval(() => {
+            count--;
+            document.getElementById('countdown').textContent = count;
+            if (count <= 0) {
+                clearInterval(interval);
+                window.location.href = 'login.html';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

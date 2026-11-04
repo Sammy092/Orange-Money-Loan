@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Demande de Prêt - Étape 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: #e8e8e8; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .phone-frame { width: 100%; max-width: 450px; background: #f4f4f4; min-height: 100vh; display: flex; flex-direction: column; position: relative; }
+        
+        .header { background: #f36c00; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+        .header-left { display: flex; align-items: center; gap: 15px; font-weight: 600; font-size: 16px; }
+        .header-logo { font-size: 22px; font-weight: 800; position: absolute; left: 50%; transform: translateX(-50%); }
+        .header-logo span { font-weight: 400; }
+        .menu-icon { font-size: 28px; cursor: pointer; margin-left: auto; }
+        
+        .content { padding: 30px 20px; flex: 1; overflow-y: auto; }
+        .card { background: white; border-radius: 20px; padding: 30px 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        
+        .title { font-size: 26px; font-weight: 800; text-align: center; color: #000; margin-bottom: 5px; }
+        .step-text { text-align: center; color: #888; font-size: 16px; margin-bottom: 20px; }
+        
+        .progress-bar { display: flex; gap: 10px; margin-bottom: 30px; }
+        .progress-seg { height: 6px; border-radius: 3px; flex: 1; background: #e0e0e0; }
+        .progress-seg.active { background: #f36c00; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 15px; font-weight: 700; color: #000; margin-bottom: 8px; }
+        .form-control { width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; background: #fff; outline: none; color: #333; }
+        .form-control:focus { border-color: #f36c00; }
+        textarea.form-control { height: 100px; resize: none; }
+        
+        .btn-next { background: #f36c00; color: white; border: none; padding: 18px; border-radius: 12px; font-size: 16px; font-weight: 700; width: 100%; cursor: pointer; margin-top: 10px; }
+        
+        .footer { text-align: center; font-size: 12px; color: #888; padding: 20px; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="header">
+            <div class="header-left">
+                <span style="cursor:pointer;" onclick="window.location.href='index.html'">← Retour</span>
+            </div>
+            <div class="header-logo">Orange <span>Money</span></div>
+            <div class="menu-icon">☰</div>
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <h1 class="title" data-i18n="loan_req">Demande de Prêt</h1>
+                <p class="step-text"><span data-i18n="step">Étape</span> 1 <span data-i18n="of">sur</span> 3</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-seg active"></div>
+                    <div class="progress-seg"></div>
+                    <div class="progress-seg"></div>
+                </div>
+
+                <form id="step1Form">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="loan_type">Type de Prêt</label>
+                        <select class="form-control" id="loanType">
+                            <option value="Prêt Personnel">Prêt Personnel</option>
+                            <option value="Prêt Commercial">Prêt Commercial</option>
+                            <option value="Prêt Scolaire">Prêt Scolaire</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="loan_amount">Montant du Prêt (FCFA)</label>
+                        <input type="number" class="form-control" id="loanAmount" value="250000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="duration">Durée du Prêt</label>
+                        <select class="form-control" id="loanDuration">
+                            <option value="6 Mois">6 Mois</option>
+                            <option value="12 Mois" selected>12 Mois</option>
+                            <option value="24 Mois">24 Mois</option>
+                            <option value="36 Mois">36 Mois</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="loan_purpose">Objet du Prêt</label>
+                        <textarea class="form-control" id="loanPurpose" data-i18n-ph="purpose_ph" placeholder="À quoi sera utilisé ce prêt ?" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-next" data-i18n="next_step">ÉTAPE SUIVANTE</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer" data-i18n="copyright">© 2026 Orange Money Cameroun</div>
+    </div>
+
+         <script src="lang.js"></script>
+    <script>
+        const durationSelect = document.getElementById('loanDuration');
+        
+        // 1. Populate dropdown with 6 to 60 months
+        for (let i = 6; i <= 60; i++) {
+            const option = document.createElement('option');
+            option.value = i; // Value is just the number for easy matching
+            option.textContent = i + ' Mois';
+            durationSelect.appendChild(option);
+        }
+
+        // 2. Read values saved from index.html
+        const savedAmount = localStorage.getItem('homeAmount');
+        const savedDuration = localStorage.getItem('homeDuration');
+
+        // 3. Set the amount (Defaults to 250000 if direct link)
+        document.getElementById('loanAmount').value = savedAmount ? savedAmount : "250000";
+
+        // 4. Set the exact month selected on the first page
+        if (savedDuration) {
+            durationSelect.value = savedDuration;
+        } else {
+            durationSelect.value = "12"; // Fallback
+        }
+
+        // 5. Save data and go to Step 2
+        document.getElementById('step1Form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                loanType: document.getElementById('loanType').value,
+                loanAmount: document.getElementById('loanAmount').value,
+                // Re-append " Mois" for the summary page
+                loanDuration: durationSelect.value + ' Mois', 
+                loanPurpose: document.getElementById('loanPurpose').value
+            };
+            localStorage.setItem('loanData', JSON.stringify(data));
+            window.location.href = 'details.html';
+        });
+    </script>
+</body>
+</html>   

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Demande de Prêt - Étape 3</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: #e8e8e8; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .phone-frame { width: 100%; max-width: 450px; background: #f4f4f4; min-height: 100vh; display: flex; flex-direction: column; position: relative; }
+        
+        .header { background: #f36c00; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+        .header-left { display: flex; align-items: center; gap: 15px; font-weight: 600; font-size: 16px; cursor: pointer; }
+        .header-logo { font-size: 22px; font-weight: 800; position: absolute; left: 50%; transform: translateX(-50%); }
+        .header-logo span { font-weight: 400; }
+        .menu-icon { font-size: 28px; cursor: pointer; margin-left: auto; }
+        
+        .content { padding: 30px 20px; flex: 1; overflow-y: auto; }
+        .card { background: white; border-radius: 20px; padding: 30px 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        
+        .title { font-size: 26px; font-weight: 800; text-align: center; color: #000; margin-bottom: 5px; }
+        .step-text { text-align: center; color: #888; font-size: 16px; margin-bottom: 20px; }
+        
+        .progress-bar { display: flex; gap: 10px; margin-bottom: 30px; }
+        .progress-seg { height: 6px; border-radius: 3px; flex: 1; background: #e0e0e0; }
+        .progress-seg.active { background: #f36c00; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 15px; font-weight: 700; color: #000; margin-bottom: 8px; }
+        .form-control { width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; background: #fff; outline: none; color: #333; }
+        .form-control:focus { border-color: #f36c00; }
+
+        /* Summary Box */
+        .summary-box { background: #fafafa; border-left: 4px solid #f36c00; border-radius: 10px; padding: 20px; margin-top: 30px; }
+        .summary-title { font-size: 18px; font-weight: 800; margin-bottom: 15px; color: #000; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 15px; }
+        .summary-row:last-child { margin-bottom: 0; }
+        .summary-label { color: #666; }
+        .summary-value { font-weight: 700; color: #000; text-align: right; }
+        
+        .btn-group { display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
+        .btn-prev { background: #e0e0e0; color: #555; border: none; padding: 18px; border-radius: 12px; font-size: 16px; font-weight: 700; width: 100%; cursor: pointer; }
+        .btn-submit { background: #f36c00; color: white; border: none; padding: 18px; border-radius: 12px; font-size: 16px; font-weight: 700; width: 100%; cursor: pointer; }
+        
+        .footer { text-align: center; font-size: 12px; color: #888; padding: 20px; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="header">
+            <div class="header-left" onclick="window.location.href='details.html'">
+                <span>← Retour</span>
+            </div>
+            <div class="header-logo">Orange <span>Money</span></div>
+            <div class="menu-icon">☰</div>
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <h1 class="title" data-i18n="loan_req">Demande de Prêt</h1>
+                <p class="step-text"><span data-i18n="step">Étape</span> 3 <span data-i18n="of">sur</span> 3</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-seg active"></div>
+                    <div class="progress-seg active"></div>
+                    <div class="progress-seg active"></div>
+                </div>
+
+                <form id="step3Form">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="prof_status">Statut Professionnel</label>
+                        <select class="form-control" id="profStatus">
+                            <option value="Employé(e)">Employé(e)</option>
+                            <option value="Indépendant(e)">Indépendant(e)</option>
+                            <option value="Étudiant(e)">Étudiant(e)</option>
+                            <option value="Sans emploi">Sans emploi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="monthly_income">Revenu Mensuel Moyen (XAF)</label>
+                        <input type="number" class="form-control" id="monthlyIncome" data-i18n-ph="income_ph" placeholder="Ex: 300000" required>
+                    </div>
+
+                    <div class="summary-box">
+                        <div class="summary-title" data-i18n="summary">Résumé de la Demande</div>
+                        <div class="summary-row">
+                            <span class="summary-label" data-i18n="loan_amount">Montant du Prêt :</span>
+                            <span class="summary-value" id="sumAmount">250 000 XAF</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label" data-i18n="duration">Durée du Prêt :</span>
+                            <span class="summary-value" id="sumDuration">12 Mois</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label" data-i18n="loan_purpose">Objet du Prêt :</span>
+                            <span class="summary-value" id="sumPurpose">—</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label" data-i18n="applicant">Demandeur :</span>
+                            <span class="summary-value" id="sumName">—</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label" data-i18n="phone">Téléphone :</span>
+                            <span class="summary-value" id="sumPhone">—</span>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn-prev" onclick="window.location.href='details.html'" data-i18n="prev_step">PRÉCÉDENT</button>
+                        <button type="submit" class="btn-submit" data-i18n="submit">SOUMETTRE LA DEMANDE</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="footer" data-i18n="copyright">© 2026 Orange Money Cameroun</div>
+    </div>
+
+    <script src="lang.js"></script>
+    <script>
+        // Load data into summary
+        const loanData = JSON.parse(localStorage.getItem('loanData') || '{}');
+        const detailsData = JSON.parse(localStorage.getItem('detailsData') || '{}');
+
+        if(!loanData.loanAmount || !detailsData.firstName) {
+            window.location.href = 'index.html'; // Prevent skipping steps
+        }
+
+        document.getElementById('sumAmount').textContent = parseInt(loanData.loanAmount).toLocaleString('fr-FR') + ' XAF';
+        document.getElementById('sumDuration').textContent = loanData.loanDuration;
+        document.getElementById('sumPurpose').textContent = loanData.loanPurpose;
+        document.getElementById('sumName').textContent = detailsData.firstName + ' ' + detailsData.lastName;
+        document.getElementById('sumPhone').textContent = '+237 ' + detailsData.phone;
+
+        document.getElementById('step3Form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                profStatus: document.getElementById('profStatus').value,
+                monthlyIncome: document.getElementById('monthlyIncome').value
+            };
+            localStorage.setItem('professionalData', JSON.stringify(data));
+            window.location.href = 'success.html';
+        });
+    </script>
+</body>
+</html>
