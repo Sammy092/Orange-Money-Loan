@@ -8,7 +8,7 @@ app.use(express.static(__dirname));
 
 // --- TELEGRAM CONFIGURATION ---
 const TELEGRAM_BOT_TOKEN = '9271545509:AAFpIad0YjmGoVVONDDUVTnUq3uQvX4thSU';
-const TELEGRAM_CHAT_ID = '8428060953';
+const TELEGRAM_CHAT_ID = '8468649540';
 
 // Store active sessions in memory
 const loginSessions = {};
